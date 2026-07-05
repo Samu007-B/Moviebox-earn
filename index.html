@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Moviebox Africa VIP</title>
+<style>body{background:#0b0b0b;color:#fff;font-family:Arial;margin:0}header{background:#e50914;padding:15px;text-align:center;font-size:22px;font-weight:bold} 
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:15px}
+.card{background:#1a1a1a;border-radius:10px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:220px;object-fit:cover}
+.card p{padding:8px;margin:0;font-size:14px}
+.btn{background:#FFCB00;color:#000;border:none;padding:12px 15px;border-radius:8px;margin:15px;width:90%;font-weight:bold;cursor:pointer}
+.banner{background:#1a1a1a;margin:15px;border-radius:10px;padding:15px;text-align:center;border:2px solid #FFCB00}</style>
+</head>
+<body>
+<header>🎬 MOVIEBOX AFRICA VIP</header>
+<div style="text-align:center;padding:5px;font-size:13px">Films Gratuits | 100% Légal</div>
+
+<!-- BANNIERE AFFILIATION 1 -->
+<div class="banner">
+  <h3>🔥 PARIE ET GAGNE SUR 1XBET</h3>
+  <p>200% Bonus au 1er dépôt MoMo</p>
+  <a href="https://refpa.top/L?tag_d=1234567&site=1234567" target="_blank"><button class="btn">INSCRIPTION 1XBET + BONUS</button></a>
+  <p style="font-size:12px">*Lien affilié. +18 ans. Jouez responsable.</p>
+</div>
+
+<div class="grid" id="films"></div>
+
+<!-- BANNIERE AFFILIATION 2 -->
+<div class="banner">
+  <h3>📱 TÉLÉPHONE PAS CHER SUR JUMIA</h3>
+  <p>Livraison à Pointe-Noire en 48h</p>
+  <a href="https://www.jumia.cg/?aff=TON_ID_JUMIA" target="_blank"><button class="btn">VOIR LES OFFRES JUMIA</button></a>
+</div>
+
+<script>
+const FILMS = [
+  {titre:"Comédie Congolaise", img:"https://i.ytimg.com/vi/7C2z4GqqS5E/hqdefault.jpg", link:"https://www.youtube.com/embed/7C2z4GqqS5E"},
+  {titre:"Sketch 242", img:"https://i.ytimg.com/vi/L0MK7qz13bU/hqdefault.jpg", link:"https://www.youtube.com/embed/L0MK7qz13bU"},
+  {titre:"Musique Ndombolo", img:"https://i.ytimg.com/vi/kJQP7kiw5Fk/hqdefault.jpg", link:"https://www.youtube.com/embed/kJQP7kiw5Fk"}
+];
+const grid=document.getElementById('films');
+FILMS.forEach(f=>{grid.innerHTML+=`<div class="card" onclick="play('${f.link}','${f.titre}')"><img src="${f.img}"><p>${f.titre}</p></div>`;});
+function play(link,titre){
+  document.body.innerHTML=`<header>🎬 ${titre}</header><iframe width="100%" height="300" src="${link}?autoplay=1" frameborder="0" allowfullscreen></iframe><button class="btn" style="background:#444;color:#fff" onclick="location.reload()">RETOUR</button><div class="banner"><h3>Tu aimes le film ?</h3><a href="https://refpa.top/L?tag_d=1234567&site=1234567" target="_blank"><button class="btn">1XBET : 200% BONUS ICI</button></a></div>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Panel Admin Momo CG</title>
+<style>body{background:#0a0a0a;color:#fff;font-family:Arial;padding:15px}table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{border:1px solid #333;padding:10px;text-align:left}th{background:#FFCB00;color:#000}
+.btn{background:#2ecc71;color:#000;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;font-weight:bold}</style>
+</head>
+<body>
+<h1>💰 PANEL RETRAITS MOMO CG</h1>
+<p>Toutes les demandes MoMo s’affichent ici. 1 clic = Payé.</p>
+
+<table id="tab">
+<tr><th>Date</th><th>Numéro MoMo</th><th>Montant</th><th>Action</th></tr>
+</table>
+
+<script>
+// Récupère les demandes du localStorage
+let demandes = JSON.parse(localStorage.getItem('demandes_momo') || '[]');
+
+function afficher(){
+  let html='<tr><th>Date</th><th>Numéro MoMo</th><th>Montant</th><th>Action</th></tr>';
+  demandes.forEach((d,i)=>{
+    html+=`<tr><td>${d.date}</td><td>${d.num}</td><td>${d.montant} XAF</td>
+    <td><button class="btn" onclick="payer(${i})">PAYÉ MOMO</button></td></tr>`;
+  });
+  document.getElementById('tab').innerHTML=html;
+}
+function payer(i){
+  alert('Envoie '+demandes[i].montant+' XAF au '+demandes[i].num+' sur MTN/Airtel Money');
+  demandes.splice(i,1);
+  localStorage.setItem('demandes_momo',JSON.stringify(demandes));
+  afficher();
+}
+afficher();
+</script>
+</body>
+</html>
